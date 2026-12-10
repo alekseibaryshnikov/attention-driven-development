@@ -1,0 +1,11 @@
+---
+name: add-comprehension
+description: Explain meaningful system changes, architecture, generated code, runtime behavior or handover; maintain the human mental model using concise evidence-linked visual views.
+---
+# Comprehension
+
+Identify what the reader needs to understand to own, change, review or operate this system. Inspect actual diff, code, tests and existing architecture views. Do not repeat the entire codebase or give a line-by-line summary.
+
+Explain the before/after mental model, the reason, what is unchanged, failure behavior and accepted trade-offs. Provide a minimal C4/dynamic/state/domain view if clearer than text. Link relevant paths and ADRs. Distinguish implemented behavior from proposals and verified behavior. If the change violates an accepted boundary or requires material approval, escalate before proceeding; comprehension is not retroactive approval.
+
+Update existing architecture documentation in the same change when it materially diverges. If absent and useful, create one compact view under docs/architecture. Avoid duplicating existing sources. Use progressive disclosure: summary first, details on demand. Offer a concrete walkthrough of one critical scenario, not a quiz or mandatory acknowledgment. Ask for clarification only if it changes the explanation or action materially.
