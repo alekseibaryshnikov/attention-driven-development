@@ -1,0 +1,11 @@
+{
+  "name": "attention-driven-development",
+  "version": "0.2.0",
+  "description": "Attention-first engineering protocol and portable Agent Skills",
+  "bin": {"attention-driven-development": "bin/add.cjs", "add": "bin/add.cjs"},
+  "files": ["bin", "core", "skills", "adapters", "examples", "evals", "MANIFESTO.md", "README.md"],
+  "engines": {"node": ">=18"},
+  "scripts": {"test": "node --test tests/cli.test.cjs"},
+  "repository": {"type": "git", "url": "git+https://github.com/alekseibaryshnikov/attention-driven-development.git"},
+  "keywords": ["agent-skills", "claude-code", "codex", "cursor", "attention-driven-development"]
+}

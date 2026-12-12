@@ -11,3 +11,4 @@ Optimize accepted engineering outcomes per unit of human attention while preserv
 - Preserve the human mental model: surface changes to system boundaries, data ownership, runtime behavior, trust boundaries and operational failure modes even when no decision is needed. Use diagrams or concrete scenarios when clearer than prose.
 - For architecture-sensitive changes use add-architecture; for meaningful changes to the mental model use add-comprehension; for complex delivery use add-delivery. Routine fixes need no extra ceremony. Prefer existing project artifacts and tools.
 - Do not turn this protocol into a mandatory sequence of documents or approvals. Native harness, project policy and deterministic CI remain authoritative. Instructions are not a security boundary.
+- If this protocol is loaded from both user and project scope, treat identical ADD rules as one policy, not two workflows. Project-specific constraints remain applicable.
