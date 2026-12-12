@@ -45,7 +45,7 @@ The legacy Python installer remains available for project-local compatibility; p
 
 ## Use
 
-Ask normally: “Design a minimal architecture for this service”; “Implement this feature”; “Explain the architectural changes.” Explicitly invoke `add-architecture`, `add-delivery` or `add-comprehension` if auto-discovery does not activate them. For routine tasks no skill is required.
+Ask normally: “Design a minimal architecture for this service”; “Implement this feature”; “Explain the architectural changes.” Explicitly invoke `add-architecture`, `add-delivery`, `add-comprehension` or `add-plantuml` if auto-discovery does not activate them. For routine tasks no skill is required.
 
 The core filters interruptions: resolve from evidence, experiment, assume reversibly, defer, inform, or escalate. Policy-required approvals override attention optimization. Meaningful mental-model changes deserve explanation even without approval. See [protocol](core/protocol.md).
 
