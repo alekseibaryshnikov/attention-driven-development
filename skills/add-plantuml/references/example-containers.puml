@@ -1,0 +1,44 @@
+@startuml 02-containers
+' Illustrative C4 L2 view; copy the structure, not the content.
+!include <C4/C4_Container>
+!include style.puml
+
+header 1 · Context | 3 · Components | 4.1 · Code
+title
+<size:40>Ledger · Containers</size>
+C4 · Level 2 · Blue: Ledger containers; grey: neighbouring containers and external systems.
+end title
+
+Person(operator, "Operator", "Reviews daily reports", $type="Person")
+
+Boundary(ledger, "Ledger system boundary") {
+  Container(web, "ledger-web", "Container: React SPA", "Reports and reconciliation screens\n<i>apps/ledger-web</i>")
+  Container(api, "ledger-api", "Container: Go / HTTP", "Validates entries, serves reports\n<i>services/ledger · port 8080</i>")
+  Container(worker, "import-worker", "Container: Go, same image", "Imports bank statements from the queue\n<i>--mode=worker</i>")
+  Container(db, "PostgreSQL", "Data store", "Owns ledger entries and imports\n<i>services/ledger/migrations</i>")
+}
+
+Boundary(external, "Neighbouring containers and external systems", $tags="label_only") {
+  Container_Ext(queue, "RabbitMQ", "Broker", "Queue ledger.statements")
+  System_Ext(bank, "Bank API", "Statement export", $type="External system")
+}
+
+Lay_D(operator, web)
+Lay_R(web, api)
+Lay_D(api, db)
+Lay_R(db, worker)
+Lay_R(api, queue)
+Lay_D(queue, bank)
+
+Rel_D(operator, web, "HTTPS")
+Rel_R(web, api, "HTTPS JSON · Bearer JWT")
+Rel_D(api, db, "reads and writes · SQL")
+Rel_L(queue, worker, "AMQP")
+Rel_U(bank, queue, "publishes statements")
+Rel_D(worker, db, "writes entries")
+
+legend bottom left
+Blue: Ledger containers. Purple: people. Grey: neighbouring containers and external systems. Arrows: direction of call or data flow.
+Evidence: <repo> · <commit> · <paths>.
+endlegend
+@enduml

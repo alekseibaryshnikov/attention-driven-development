@@ -1,0 +1,36 @@
+' Shared C4-PlantUML style. Include after !include <C4/...>.
+' Replace colours with the project's or the source board's palette; note the source here.
+
+' 90° arrows. Large spacing keeps arrow labels off boxes.
+skinparam linetype ortho
+skinparam nodesep 280
+skinparam ranksep 160
+skinparam wrapWidth 420
+skinparam roundCorner 24
+skinparam ArrowThickness 1.6
+skinparam ArrowFontSize 12
+skinparam legendBackgroundColor transparent
+skinparam legendBorderColor transparent
+skinparam legendFontColor #1a1a1a
+skinparam headerFontColor #305bab
+skinparam headerFontSize 14
+
+HIDE_STEREOTYPE()
+HIDE_PERSON_SPRITE()
+
+' Purple: people
+UpdateElementStyle("person", $bgColor="#b8acfb", $fontColor="#231266", $borderColor="#8a7be0", $shape=RoundedBoxShape(), $borderThickness="2")
+' Blue: the system in focus and its containers, components, code
+UpdateElementStyle("system", $bgColor="#9ce6ff", $fontColor="#1c4657", $borderColor="#2c97bb", $shape=RoundedBoxShape(), $borderThickness="2")
+UpdateElementStyle("container", $bgColor="#9ce6ff", $fontColor="#1c4657", $borderColor="#2c97bb", $shape=RoundedBoxShape(), $borderThickness="2")
+UpdateElementStyle("component", $bgColor="#9ce6ff", $fontColor="#1c4657", $borderColor="#2c97bb", $shape=RoundedBoxShape(), $borderThickness="2")
+' Grey: external systems and neighbouring containers
+UpdateElementStyle("external_system", $bgColor="#ddddd8", $fontColor="#434339", $borderColor="#8a8a7e", $shape=RoundedBoxShape(), $borderThickness="2")
+UpdateElementStyle("external_container", $bgColor="#ddddd8", $fontColor="#434339", $borderColor="#8a8a7e", $shape=RoundedBoxShape(), $borderThickness="2")
+
+UpdateRelStyle($textColor="#1a1a1a", $lineColor="#595959")
+
+' Dashed boundary of the system or container in focus
+UpdateBoundaryStyle($bgColor="#f5fbfd", $fontColor="#1a1a1a", $borderColor="#2c97bb", $borderStyle=DashedLine(), $shape=RoundedBoxShape(), $borderThickness="2")
+' Caption-only group for externals: no frame
+AddBoundaryTag("label_only", $bgColor="transparent", $fontColor="#595959", $borderColor="transparent")

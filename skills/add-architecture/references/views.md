@@ -1,6 +1,6 @@
 # Architecture views — choose by question
 
-Use Mermaid fenced blocks in Markdown by default (portable GitHub rendering); reuse Structurizr/PlantUML if already present. Mermaid flowcharts can express C4 semantics without relying on experimental C4 syntax. Every view has a title, scope, current/proposed status, legend where needed, named nodes, responsibilities and labeled directional relationships. Link code/config evidence. Never present a guessed diagram as current fact.
+Use Mermaid fenced blocks in Markdown by default (portable GitHub rendering); reuse Structurizr/PlantUML if already present (for PlantUML use `add-plantuml`). Mermaid flowcharts can express C4 semantics without relying on experimental C4 syntax. Every view has a title, scope, current/proposed status, legend where needed, named nodes, responsibilities and labeled directional relationships. Link code/config evidence. Never present a guessed diagram as current fact.
 
 | View | When useful |
 |---|---|
