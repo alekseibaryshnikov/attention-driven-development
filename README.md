@@ -4,18 +4,44 @@
 
 ADD is a lightweight, model-independent interaction policy and optional Agent Skills for existing coding agents. It is an experimental framework, not a validated industry standard. No attention budget, fixed interview, mandatory document pipeline, runtime or model subscription is required.
 
-## Install into a project
+## Installation (Node.js 18+)
 
-Python 3.9+; no dependencies. From this checkout:
+No runtime dependencies. Install from GitHub (after the repository contains this release):
 
 ```sh
-python3 install.py --project /path/to/project --agent all --dry-run
-python3 install.py --project /path/to/project --agent all
+# Project scope (run at repository root)
+npx --yes github:alekseibaryshnikov/attention-driven-development install
+# Global user scope
+npx --yes github:alekseibaryshnikov/attention-driven-development install --global
+# Single agent or multiple agents
+npx --yes github:alekseibaryshnikov/attention-driven-development install -a claude-code -a codex
 ```
 
-Use `--agent claude`, `codex`, or `cursor` to target one tool. Re-run to update managed files; existing instructions are preserved outside managed markers. Conflicting skill files are rejected rather than overwritten. `--force` permits replacing differing skill files only (review first). Restart the agent session and inspect its loaded project rules. For other agents, install the core policy in their always-on instructions and copy the skills to their supported discovery path.
+After publishing to npm, the shorter equivalent will be `npx attention-driven-development install` (not published by this release). For reproducible installs pin a reviewed tag or commit, e.g. `npx --yes github:alekseibaryshnikov/attention-driven-development#v0.2.0 install` after creating that tag. For a private repository use an authenticated Git setup.
 
-The installer writes the core policy into AGENTS.md, CLAUDE.md and/or a Cursor always-on rule, with agent-specific skill copies. No global settings, credentials, permissions, Git commits or network calls are changed. If Claude already imports AGENTS.md, it may receive duplicate rules; remove the redundant managed block or use the existing import. Inspect git diff before committing. The framework is advisory; enforce real security with native sandbox, approval settings, CI and branch protections.
+The default scope is the current project. `--project /path/to/project` selects another root. `--global` (or `-g`) selects user scope, not npm global installation. `--agent all` is the default. Use `--dry-run` to preview changes.
+
+| Agent | Project policy / skills | Global policy / skills |
+|---|---|---|
+| Claude Code | `CLAUDE.md` / `.claude/skills` | `~/.claude/CLAUDE.md` / `~/.claude/skills` (respects `CLAUDE_CONFIG_DIR`) |
+| Codex | `AGENTS.md` / `.agents/skills` | `~/.codex/AGENTS.md` (respects `CODEX_HOME`) / `~/.agents/skills` |
+| Cursor | `.cursor/rules/add.mdc` / `.cursor/skills` | User Rules (manual) / `~/.cursor/skills` |
+
+**Cursor global:** paste the output of `npx --yes github:alekseibaryshnikov/attention-driven-development print-policy` into Cursor Settings > Rules > User Rules. Preserve unrelated rules. Replace the managed ADD block when updating, and remove it when uninstalling. The CLI cannot verify or edit this setting. Global skills alone do not provide the always-on protocol. Restart sessions and verify loaded instructions.
+
+### Lifecycle
+
+Use the same package source and scope for each command:
+
+```sh
+npx --yes github:alekseibaryshnikov/attention-driven-development status -g
+npx --yes github:alekseibaryshnikov/attention-driven-development update -g
+npx --yes github:alekseibaryshnikov/attention-driven-development remove -g
+```
+
+The CLI tracks managed file hashes in `.add/install-state.json` (local) or `~/.attention-driven-development/install-state.json` (global). It preserves unrelated instructions outside ADD markers, refuses symlinks and modified managed content by default, and updates previously tracked files. `--force` permits replacing/removing modified managed content; review first. Identical pre-existing ADD skill files and the original v0.1 policy can be adopted. Removal leaves unrelated files and empty directories intact. The CLI does not modify Git, permissions, credentials or agent security settings. Avoid simultaneously installing global and local copies unless you need repository portability; identical rules may consume context twice. For clean experiments remove both scopes and any Cursor User Rules block. If Claude imports AGENTS.md, check for duplicated policy.
+
+The legacy Python installer remains available for project-local compatibility; prefer the Node CLI for new installs and lifecycle management. Do not mix installers after migration.
 
 ## Use
 
@@ -28,6 +54,7 @@ Architecture uses minimum viable design, C4 context/container views, selective s
 ## Verification
 
 ```sh
+npm test
 python3 -m unittest discover -s tests -v
 ```
 
