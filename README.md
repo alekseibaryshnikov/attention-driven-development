@@ -45,9 +45,11 @@ The legacy Python installer remains available for project-local compatibility; p
 
 ## Use
 
-Ask normally: “Design a minimal architecture for this service”; “Implement this feature”; “Explain the architectural changes.” Explicitly invoke `add-architecture`, `add-delivery`, `add-comprehension` or `add-plantuml` if auto-discovery does not activate them. For routine tasks no skill is required.
+Ask normally: “Design a minimal architecture for this service”; “Implement this feature”; “Explain the architectural changes.” Explicitly invoke `add-intent`, `add-architecture`, `add-delivery`, `add-comprehension` or `add-plantuml` if auto-discovery does not activate them. For routine tasks no skill is required.
 
 The core filters interruptions: resolve from evidence, experiment, assume reversibly, defer, inform, or escalate. Policy-required approvals override attention optimization. Meaningful mental-model changes deserve explanation even without approval. See [protocol](core/protocol.md).
+
+Traceability scales by risk tier. High-tier work (contracts, data ownership, money, security/privacy, irreversible data, external commitments) keeps a checkable chain from requirement to design, slice, test and evidence; standard work verifies acceptance criteria; routine work needs neither. See [traceability](skills/add-intent/references/traceability.md).
 
 Architecture uses minimum viable design, C4 context/container views, selective sequence/state/domain/deployment views, lightweight ADRs, walking skeletons and executable fitness functions. Existing artifacts take precedence; no universal document set. See [view guide](skills/add-architecture/references/views.md).
 
