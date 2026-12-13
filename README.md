@@ -51,6 +51,16 @@ The core filters interruptions: resolve from evidence, experiment, assume revers
 
 Traceability scales by risk tier. High-tier work (contracts, data ownership, money, security/privacy, irreversible data, external commitments) keeps a checkable chain from requirement to design, slice, test and evidence; standard work verifies acceptance criteria; routine work needs neither. See [traceability](skills/add-intent/references/traceability.md).
 
+`add trace` checks that chain deterministically and exits 1 on gaps, so it can run in CI:
+
+```sh
+npx --yes github:alekseibaryshnikov/attention-driven-development trace          # coverage table + gaps
+npx --yes github:alekseibaryshnikov/attention-driven-development trace --json   # for tooling
+npx --yes github:alekseibaryshnikov/attention-driven-development trace --update # after re-verifying: record baseline in .add/trace-lock.json
+```
+
+It reports uncovered requirements, assumed requirements accepted without `Approved:`, orphan slices and tests, broken links and links made stale by upstream edits since the committed baseline. It checks structure, not whether tests pass.
+
 Architecture uses minimum viable design, C4 context/container views, selective sequence/state/domain/deployment views, lightweight ADRs, walking skeletons and executable fitness functions. Existing artifacts take precedence; no universal document set. See [view guide](skills/add-architecture/references/views.md).
 
 ## Verification
