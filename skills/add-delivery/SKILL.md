@@ -1,8 +1,10 @@
 ---
 name: add-delivery
-description: Deliver a complex feature or walking skeleton incrementally with executable acceptance evidence, architecture checks, and meaningful change summaries. Routine fixes can use native agent workflow.
+description: Use when building a multi-step feature, the first end-to-end slice or walking skeleton of a service, or work spanning several components, such as "implement this feature", "build the MVP", "first working slice", "реализуй фичу", "сделай MVP". Delivers verifiable vertical slices with acceptance tests, architecture checks and meaningful change summaries.
 ---
 # Delivery
+
+Routine fixes can use the native agent workflow; stop here for those.
 
 Read existing intent, acceptance criteria, relevant ADRs and project instructions. Establish the smallest independently verifiable vertical slice. Use native planning when useful; do not create a separate plan document by default. Escalate unresolved material requirements before depending on them. Keep work within authorized scope.
 

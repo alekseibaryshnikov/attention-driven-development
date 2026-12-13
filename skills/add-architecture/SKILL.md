@@ -1,8 +1,10 @@
 ---
 name: add-architecture
-description: Establish or evolve minimum viable architecture for a new product or a change affecting system boundaries, data ownership, contracts, security, consistency, or deployment. Avoid for routine local changes.
+description: Use when designing a new service or system, or changing boundaries, APIs/contracts, data ownership, storage, security or deployment, such as "design the architecture", "new service", "add a queue/DB", "change the API", "write an ADR", "спроектируй архитектуру", "новый сервис", "меняем контракт". Produces minimum viable architecture, C4 views, decision briefs and lightweight ADRs.
 ---
 # Architecture
+
+For a routine local change that touches no boundary, contract, data ownership, security or deployment concern, stop here and use the native workflow.
 
 Read the installed ADD protocol and existing architecture/intent artifacts. Determine actual vs proposed state from evidence. Identify business goals, quality attributes and hard constraints; infer only reversible defaults. Rank material uncertainties by impact, reversibility and evidence. Apply the attention policy before asking; do not conduct a comprehensive interview.
 
