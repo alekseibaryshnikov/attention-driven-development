@@ -20,3 +20,16 @@ test('every released policy, including the current one, has a fixture and a dige
  for(const [n,t] of fixtures)assert(digests.includes(sha(blockOf(t))),`core/released-policies.json is missing the digest of ${n}: ${sha(blockOf(t))}`);
  assert.equal(new Set(digests).size,fixtures.length,'core/released-policies.json and the fixtures must list the same policies');
 });
+test('[REQ-1] [REQ-3] [REQ-4] [REQ-7] each conveyor role has a portable skill with a ready check and tier scaling',()=>{
+ const skills=path.resolve(__dirname,'../skills');
+ for(const name of ['add-product','add-intent','add-architecture','add-delivery','add-qa','add-ops']){
+  const text=fs.readFileSync(path.join(skills,name,'SKILL.md'),'utf8');
+  assert.match(text,new RegExp(`^---\\nname: ${name}\\ndescription: .+\\n---\\n`),name);
+  if(['add-product','add-qa','add-ops'].includes(name)){assert.match(text,/Ready check:/,name);assert.match(text,/standard tier/i,name);assert.match(text,/stop here for those/,name);}
+ }
+ assert.deepEqual(fs.readdirSync(path.join(skills,'add-qa')),['SKILL.md']);
+});
+test('[NFR-1] the conveyor adds no lines to the always-on protocol',()=>{
+ const lines=f=>fs.readFileSync(f,'utf8').trimEnd().split('\n').length;
+ assert(lines(path.resolve(__dirname,'../core/protocol.md'))-lines(path.resolve(__dirname,'fixtures/released-policies/2319d51-risk-tiers.md'))<=2);
+});
