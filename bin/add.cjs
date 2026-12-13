@@ -9,11 +9,12 @@ const root = path.resolve(__dirname, '..');
 const policy = fs.readFileSync(path.join(root, 'core/protocol.md'), 'utf8').trimEnd();
 const START = '<!-- ADD:BEGIN -->', END = '<!-- ADD:END -->';
 const block = `${START}\n${policy}\n${END}`;
-const legacyBlock = `${START}\n${policy.split('\n- If this protocol is loaded')[0]}\n${END}`;
 const header = '---\ndescription: ADD attention and engineering policy\nalwaysApply: true\n---\n\n';
 const digest = data => crypto.createHash('sha256').update(data).digest('hex');
+const released = new Set(require('../core/released-policies.json').sha256);
+const known = text => text === block || released.has(digest(text));
 const read = p => fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
-const help = `ADD — Attention-Driven Development\nUsage: add [install|update|remove|status|print-policy] [options]\n  -g, --global       Install in user scope (default: project)\n  --local            Explicit project scope\n  -a, --agent NAME   claude, claude-code, codex, cursor, all (repeatable)\n  --project PATH     Project root (default: current directory)\n  --dry-run          Preview changes\n  --force            Replace conflicting managed ADD content (not unrelated rules)\n  -h, --help         Show help\n  -v, --version      Show version`;
+const help = `ADD — Attention-Driven Development\nUsage: add [install|update|remove|status|print-policy|trace] [options]\n  -g, --global       Install in user scope (default: project)\n  --local            Explicit project scope\n  -a, --agent NAME   claude, claude-code, codex, cursor, all (repeatable)\n  --project PATH     Project root (default: current directory)\n  --dry-run          Preview changes\n  --force            Replace conflicting managed ADD content (not unrelated rules)\n  trace              Check requirement → design → slice → test links (exit 1 on gaps)\n  --json             trace: machine-readable output\n  --update           trace: record re-verified baseline in .add/trace-lock.json\n  -h, --help         Show help\n  -v, --version      Show version`;
 let trusted = [];
 function safe(p) {
   p = path.resolve(p);
@@ -38,10 +39,11 @@ function bounds(text) {
   return [a,b+END.length];
 }
 function main(){
- const {values:o,positionals:p}=parseArgs({allowPositionals:true,options:{global:{type:'boolean',short:'g'},local:{type:'boolean'},agent:{type:'string',short:'a',multiple:true},project:{type:'string'},'dry-run':{type:'boolean'},force:{type:'boolean'},help:{type:'boolean',short:'h'},version:{type:'boolean',short:'v'}}});
+ const {values:o,positionals:p}=parseArgs({allowPositionals:true,options:{global:{type:'boolean',short:'g'},local:{type:'boolean'},agent:{type:'string',short:'a',multiple:true},project:{type:'string'},'dry-run':{type:'boolean'},force:{type:'boolean'},json:{type:'boolean'},update:{type:'boolean'},help:{type:'boolean',short:'h'},version:{type:'boolean',short:'v'}}});
  if(o.help){console.log(help);return;} if(o.version){console.log(require('../package.json').version);return;}
- const cmd=p[0]||'install'; if(p.length>1 || !['install','update','remove','status','print-policy'].includes(cmd)) throw Error(help);
+ const cmd=p[0]||'install'; if(p.length>1 || !['install','update','remove','status','print-policy','trace'].includes(cmd)) throw Error(help);
  if(cmd==='print-policy'){console.log(block);return;}
+ if(cmd==='trace'){if(o.global||o.agent)throw Error('trace runs on a project; use --project');const base=path.resolve(o.project||process.cwd());if(!fs.statSync(base).isDirectory())throw Error('Project must be a directory');require('./trace.cjs').run(base,o);return;}
  if(o.global && (o.local||o.project)) throw Error('Choose global or project scope');
  let agents=[...new Set((o.agent||['all']).flatMap(a=>a==='all'?['claude','codex','cursor']:[a==='claude-code'?'claude':a]))];
  if(agents.some(a=>!['claude','codex','cursor'].includes(a))) throw Error('Unknown agent');
@@ -66,15 +68,15 @@ function main(){
   const removing=cmd==='remove';
   if(rule){
    const old=read(safe(rule)), s=old||'', span=bounds(s), existing=span?s.slice(...span):null;
-   if(existing && prev.ruleHash && digest(existing)!==prev.ruleHash && existing!==block && existing!==legacyBlock && !o.force) throw Error(`Modified ADD policy: ${rule}`);
+   if(existing && prev.ruleHash && digest(existing)!==prev.ruleHash && !known(existing) && !o.force) throw Error(`Modified ADD policy: ${rule}`);
    if(removing){
-    if(span){if(!prev.ruleHash && existing!==block && existing!==legacyBlock && !o.force) throw Error(`Untracked modified policy: ${rule}`);
+    if(span){if(!prev.ruleHash && !known(existing) && !o.force) throw Error(`Untracked modified policy: ${rule}`);
      let out=s.slice(0,span[0])+s.slice(span[1]);
      change(rule,(out.trim()===''||(a==='cursor'&&out.trim()===header.trim()))?null:out);
     }
    }else{
     if(a==='cursor'&&old!==null&&!span) throw Error(`Unmanaged Cursor rule: ${rule}`);
-    if(existing&&!prev.ruleHash&&existing!==block&&existing!==legacyBlock&&!o.force) throw Error(`Untracked modified policy: ${rule}`);
+    if(existing&&!prev.ruleHash&&!known(existing)&&!o.force) throw Error(`Untracked modified policy: ${rule}`);
     const out=span?s.slice(0,span[0])+block+s.slice(span[1]):(old===null&&a==='cursor'?header:s+(s&&!s.endsWith('\n\n')?'\n\n':''))+block+'\n';
     change(rule,out);next.ruleHash=digest(block);
    }

@@ -39,15 +39,27 @@ npx --yes github:alekseibaryshnikov/attention-driven-development update -g
 npx --yes github:alekseibaryshnikov/attention-driven-development remove -g
 ```
 
-The CLI tracks managed file hashes in `.add/install-state.json` (local) or `~/.attention-driven-development/install-state.json` (global). It preserves unrelated instructions outside ADD markers, refuses symlinks and modified managed content by default, and updates previously tracked files. `--force` permits replacing/removing modified managed content; review first. Identical pre-existing ADD skill files and the original v0.1 policy can be adopted. Removal leaves unrelated files and empty directories intact. The CLI does not modify Git, permissions, credentials or agent security settings. Avoid simultaneously installing global and local copies unless you need repository portability; identical rules may consume context twice. For clean experiments remove both scopes and any Cursor User Rules block. If Claude imports AGENTS.md, check for duplicated policy.
+The CLI tracks managed file hashes in `.add/install-state.json` (local) or `~/.attention-driven-development/install-state.json` (global). It preserves unrelated instructions outside ADD markers, refuses symlinks and modified managed content by default, and updates previously tracked files. `--force` permits replacing/removing modified managed content; review first. Identical pre-existing ADD skill files and unmodified policy blocks from any released version (including the Python installer) can be adopted. Removal leaves unrelated files and empty directories intact. The CLI does not modify Git, permissions, credentials or agent security settings. Avoid simultaneously installing global and local copies unless you need repository portability; identical rules may consume context twice. For clean experiments remove both scopes and any Cursor User Rules block. If Claude imports AGENTS.md, check for duplicated policy.
 
 The legacy Python installer remains available for project-local compatibility; prefer the Node CLI for new installs and lifecycle management. Do not mix installers after migration.
 
 ## Use
 
-Ask normally: “Design a minimal architecture for this service”; “Implement this feature”; “Explain the architectural changes.” Explicitly invoke `add-architecture`, `add-delivery`, `add-comprehension` or `add-plantuml` if auto-discovery does not activate them. For routine tasks no skill is required.
+Ask normally: “Design a minimal architecture for this service”; “Implement this feature”; “Explain the architectural changes.” Explicitly invoke `add-intent`, `add-architecture`, `add-delivery`, `add-comprehension` or `add-plantuml` if auto-discovery does not activate them. For routine tasks no skill is required.
 
 The core filters interruptions: resolve from evidence, experiment, assume reversibly, defer, inform, or escalate. Policy-required approvals override attention optimization. Meaningful mental-model changes deserve explanation even without approval. See [protocol](core/protocol.md).
+
+Traceability scales by risk tier. High-tier work (contracts, data ownership, money, security/privacy, irreversible data, external commitments) keeps a checkable chain from requirement to design, slice, test and evidence; standard work verifies acceptance criteria; routine work needs neither. See [traceability](skills/add-intent/references/traceability.md).
+
+`add trace` checks that chain deterministically and exits 1 on gaps, so it can run in CI:
+
+```sh
+npx --yes github:alekseibaryshnikov/attention-driven-development trace          # coverage table + gaps
+npx --yes github:alekseibaryshnikov/attention-driven-development trace --json   # for tooling
+npx --yes github:alekseibaryshnikov/attention-driven-development trace --update # after re-verifying: record baseline in .add/trace-lock.json
+```
+
+It reports uncovered requirements, assumed requirements accepted without `Approved:`, orphan slices and tests, broken links and links made stale by upstream edits since the committed baseline. It checks structure, not whether tests pass.
 
 Architecture uses minimum viable design, C4 context/container views, selective sequence/state/domain/deployment views, lightweight ADRs, walking skeletons and executable fitness functions. Existing artifacts take precedence; no universal document set. See [view guide](skills/add-architecture/references/views.md).
 
