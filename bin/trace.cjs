@@ -1,13 +1,15 @@
 'use strict';
 // `add trace`: deterministic check of the high-tier chain requirement → design → slice → test.
+// Once a GOAL is defined, the role conveyor is checked too: GOAL → REQ/NFR → … → TEST → REL → Outcome.
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const ID = /\b(?:REQ|NFR|ADR|SLICE)-\d+\b/g;
-const HEADING = /^#{1,6}\s+((?:REQ|NFR|ADR|SLICE)-\d+)\b\s*[:.—-]?\s*(.*)$/;
-const FIELD = /^\s*(?:[-*]\s*)?\**(Implements|Status|Source|Approved|Design)\**\s*:\**\s*(.*)$/i;
-const TEST_REF = /\[((?:REQ|NFR|SLICE)-\d+)\]/g;
+const KINDS = 'REQ|NFR|ADR|SLICE|GOAL|TEST|REL';
+const ID = new RegExp(`\\b(?:${KINDS})-\\d+\\b`, 'g');
+const HEADING = new RegExp(`^#{1,6}\\s+((?:${KINDS})-\\d+)\\b\\s*[:.—-]?\\s*(.*)$`);
+const FIELD = /^\s*(?:[-*]\s*)?\**(Implements|Status|Source|Approved|Design|Outcome)\**\s*:\**\s*(.*)$/i;
+const TEST_REF = /\[((?:REQ|NFR|SLICE|TEST)-\d+)\]/g;
 const TEST_PATH = /(^|[\/._-])(tests?|specs?|__tests__)([\/._-]|$)/i;
 const SKIP = new Set(['.git', 'node_modules', '.add', '.claude', '.agents', '.cursor', 'dist', 'build', 'coverage', 'vendor', '.venv', '__pycache__']);
 const LOCK = path.join('.add', 'trace-lock.json');
@@ -75,6 +77,8 @@ function analyze(base) {
     if (d.status === 'superseded') continue;
     if (d.status === 'suspect') gap(d, 'suspect', 'marked suspect; re-verify');
     if (kind(d.id) === 'SLICE' && !d.implements.length) gap(d, 'orphan', 'slice implements no requirement');
+    if (kind(d.id) === 'TEST' && !d.implements.length) gap(d, 'orphan', 'test design implements no requirement');
+    if (kind(d.id) === 'REL' && !d.implements.length) gap(d, 'orphan', 'release implements no slice');
     for (const t of d.implements) {
       const target = defs.get(t);
       if (!target) gap(d, 'broken-link', `implements unknown ${t}`);
@@ -91,11 +95,20 @@ function analyze(base) {
     if (changed(t.id)) gaps.push({id: t.id, file: t.file, line: t.line, type: 'suspect', message: `${t.id} changed since last baseline; re-verify test and run add trace --update`});
   }
 
+  const active = k => [...defs.values()].filter(d => kind(d.id) === k && d.status !== 'superseded');
+  const conveyor = active('GOAL').length > 0;
+  const below = (ids, k) => [...new Set(ids.flatMap(id => down.get(id) || []).filter(id => kind(id) === k))];
   const requirements = [];
   for (const d of defs.values()) {
     if (!['REQ', 'NFR'].includes(kind(d.id)) || d.status === 'superseded') continue;
     const of = k => down.get(d.id).filter(id => kind(id) === k);
     const r = {id: d.id, file: d.file, line: d.line, status: d.status || '—', source: d.source || '—', design: of('ADR'), slices: of('SLICE'), tests: testsOf.get(d.id) || []};
+    if (conveyor) {
+      r.goals = d.implements.filter(id => kind(id) === 'GOAL');
+      r.testDesigns = of('TEST');
+      if (!r.goals.length) gap(d, 'uncovered', 'no goal (Implements: GOAL-n)');
+      if (!r.testDesigns.length) gap(d, 'uncovered', 'no test design (TEST implementing it)');
+    }
     const noDesign = /^none\b/i.test(d.fields.design || '');
     if (noDesign) r.design = ['none'];
     requirements.push(r);
@@ -106,7 +119,19 @@ function analyze(base) {
     if (!r.slices.length) gap(d, 'uncovered', 'no slice implements it');
     if (!r.tests.length) gap(d, 'uncovered', 'no test cites it');
   }
-  return {defs, requirements, gaps, baseline: !!baseline, tests: tests.length};
+  const goals = [];
+  for (const d of conveyor ? active('GOAL') : []) {
+    const reqs = below([d.id], 'REQ').concat(below([d.id], 'NFR'));
+    const slices = below(reqs, 'SLICE');
+    const releases = below(slices.concat(below(reqs, 'TEST')), 'REL');
+    goals.push({id: d.id, file: d.file, line: d.line, status: d.status || '—', requirements: reqs, releases, outcome: d.fields.outcome || null});
+    if (!d.source) gap(d, 'missing-source', 'no Source: stated, derived or assumed');
+    if (d.status !== 'accepted') gap(d, 'not-accepted', `status ${d.status || 'missing'}`);
+    if (!reqs.length) gap(d, 'uncovered', 'no requirement implements it');
+    if (!releases.length) gap(d, 'uncovered', 'no release (REL implementing its slices or test designs)');
+    else if (!d.fields.outcome && releases.some(id => defs.get(id).status === 'accepted')) gap(d, 'outcome-missing', 'released but no Outcome: recorded against its metric');
+  }
+  return {defs, requirements, gaps, baseline: !!baseline, tests: tests.length, ...(conveyor && {goals})};
 }
 
 function run(base, o) {
@@ -120,14 +145,19 @@ function run(base, o) {
     return;
   }
   const gaps = res.gaps.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
-  if (o.json) console.log(JSON.stringify({requirements: res.requirements, gaps, baseline: res.baseline}, null, 2));
-  else if (!res.defs.size) console.log('No traced artifacts found (headings starting with REQ-/NFR-/ADR-/SLICE-).');
+  if (o.json) console.log(JSON.stringify({...(res.goals && {goals: res.goals}), requirements: res.requirements, gaps, baseline: res.baseline}, null, 2));
+  else if (!res.defs.size) console.log('No traced artifacts found (headings starting with REQ-/NFR-/ADR-/SLICE-, or GOAL-/TEST-/REL-).');
   else {
     const count = k => [...res.defs.keys()].filter(id => kind(id) === k).length;
     console.log(`Trace: ${res.requirements.length} active requirements, ${count('ADR')} decisions, ${count('SLICE')} slices, ${res.tests} test citations.`);
-    const rows = [['ID', 'Status', 'Source', 'Design', 'Slices', 'Tests'], ...res.requirements.map(r => [r.id, r.status, r.source, r.design.join(',') || '—', r.slices.join(',') || '—', String(r.tests.length)])];
-    const w = rows[0].map((_, i) => Math.max(...rows.map(r => r[i].length)));
-    for (const r of rows) console.log(r.map((c, i) => c.padEnd(w[i])).join('  ').trimEnd());
+    const table = rows => { const w = rows[0].map((_, i) => Math.max(...rows.map(r => r[i].length))); for (const r of rows) console.log(r.map((c, i) => c.padEnd(w[i])).join('  ').trimEnd()); };
+    const list = a => a.join(',') || '—';
+    if (res.goals) {
+      console.log(`Conveyor: ${res.goals.length} goals, ${count('TEST')} test designs, ${count('REL')} releases.`);
+      table([['Goal', 'Status', 'Requirements', 'Releases', 'Outcome'], ...res.goals.map(g => [g.id, g.status, list(g.requirements), list(g.releases), g.outcome ? 'recorded' : '—'])]);
+      console.log('');
+      table([['ID', 'Status', 'Source', 'Goal', 'Design', 'Slices', 'Test designs', 'Tests'], ...res.requirements.map(r => [r.id, r.status, r.source, list(r.goals), list(r.design), list(r.slices), list(r.testDesigns), String(r.tests.length)])]);
+    } else table([['ID', 'Status', 'Source', 'Design', 'Slices', 'Tests'], ...res.requirements.map(r => [r.id, r.status, r.source, list(r.design), list(r.slices), String(r.tests.length)])]);
     console.log(gaps.length ? `\nGaps (${gaps.length}):` : '\nNo gaps.');
     for (const g of gaps) console.log(`  ${g.file}:${g.line}  ${g.id}  ${g.type}: ${g.message}`);
     if (!res.baseline) console.log('\nNo baseline: stale-link detection is off. Run `add trace --update` after verification and commit .add/trace-lock.json.');

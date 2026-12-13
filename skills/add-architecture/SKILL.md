@@ -6,7 +6,7 @@ description: Use when designing a new service or system, or changing boundaries,
 
 For a routine local change that touches no boundary, contract, data ownership, security or deployment concern, stop here and use the native workflow.
 
-Read the installed ADD protocol and existing architecture/intent artifacts. Determine actual vs proposed state from evidence. Identify business goals, quality attributes and hard constraints; infer only reversible defaults. Rank material uncertainties by impact, reversibility and evidence. Apply the attention policy before asking; do not conduct a comprehensive interview.
+Read the installed ADD protocol and existing architecture/intent artifacts. Ready check: the requirements a decision depends on are accepted or explicitly assumed; otherwise clarify them with add-intent first. Determine actual vs proposed state from evidence. Identify business goals, quality attributes and hard constraints; infer only reversible defaults. Rank material uncertainties by impact, reversibility and evidence. Apply the attention policy before asking; do not conduct a comprehensive interview.
 
 Use the smallest useful representation: C4 context and container views for a new system; component, dynamic, deployment, domain or state views only when they explain a material concern. Read `references/views.md` when producing diagrams. Reuse existing diagrams rather than duplicating. Separate current and proposed state; mark unverified claims.
 

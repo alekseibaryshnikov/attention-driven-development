@@ -45,7 +45,7 @@ The legacy Python installer remains available for project-local compatibility; p
 
 ## Use
 
-Ask normally: “Design a minimal architecture for this service”; “Implement this feature”; “Explain the architectural changes.” Explicitly invoke `add-intent`, `add-architecture`, `add-delivery`, `add-comprehension` or `add-plantuml` if auto-discovery does not activate them. For routine tasks no skill is required.
+Ask normally: “Design a minimal architecture for this service”; “Implement this feature”; “Explain the architectural changes.” Explicitly invoke `add-intent`, `add-architecture`, `add-delivery`, `add-comprehension`, `add-plantuml`, `add-product`, `add-qa` or `add-ops` if auto-discovery does not activate them. For routine tasks no skill is required.
 
 The core filters interruptions: resolve from evidence, experiment, assume reversibly, defer, inform, or escalate. Policy-required approvals override attention optimization. Meaningful mental-model changes deserve explanation even without approval. See [protocol](core/protocol.md).
 
@@ -58,6 +58,8 @@ npx --yes github:alekseibaryshnikov/attention-driven-development trace          
 npx --yes github:alekseibaryshnikov/attention-driven-development trace --json   # for tooling
 npx --yes github:alekseibaryshnikov/attention-driven-development trace --update # after re-verifying: record baseline in .add/trace-lock.json
 ```
+
+**Role conveyor.** For teams, ADD extends the chain across roles: product writes `GOAL-n` (`add-product`), analysts `REQ/NFR-n` (`add-intent`), architects `ADR-n`, developers `SLICE-n`, QA `TEST-n` (`add-qa`), ops `REL-n` (`add-ops`), and product records the goal's `Outcome:` after release. Each step checks its inputs and sends gaps upstream as one question; there are no approval gates. It scales by tier: high runs the whole chain, standard needs only goal, acceptance criteria and evidence, routine needs nothing. `add trace` checks the conveyor once the repository defines its first `GOAL`; projects without goals keep the previous checks. Role skills are plain Agent Skill folders and Markdown artifacts, so non-developers can use them in Claude chat and paste artifacts into Jira or Confluence.
 
 It reports uncovered requirements, assumed requirements accepted without `Approved:`, orphan slices and tests, broken links and links made stale by upstream edits since the committed baseline. It checks structure, not whether tests pass.
 

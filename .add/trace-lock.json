@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "hashes": {
+    "ADR-0001": "c04fc859d174a3b6",
+    "NFR-1": "0c05c5331ef2781b",
+    "REQ-1": "7daed28cdb1e6153",
+    "REQ-2": "35d999be2d04c5e6",
+    "REQ-3": "9b2a9dc980337dc5",
+    "REQ-4": "1850ed352847fed4",
+    "REQ-5": "afc5ad8916d071e9",
+    "REQ-6": "cb42b80aabec5305",
+    "REQ-7": "340894691367df6c",
+    "SLICE-1": "c835076d65a8ceab",
+    "SLICE-2": "e954c7fb52a38f5a"
+  }
+}
