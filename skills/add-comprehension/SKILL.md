@@ -1,6 +1,6 @@
 ---
 name: add-comprehension
-description: Explain meaningful system changes, architecture, generated code, runtime behavior or handover; maintain the human mental model using concise evidence-linked visual views.
+description: Use when explaining what changed or how a system works (PR or diff walkthrough, generated code, runtime flow, handover, onboarding), such as "explain the changes", "how does this work now", "walk me through", "объясни изменения", "как это работает", and after any change to boundaries, data flow or failure behavior. Keeps the human mental model with concise evidence-linked views.
 ---
 # Comprehension
 
