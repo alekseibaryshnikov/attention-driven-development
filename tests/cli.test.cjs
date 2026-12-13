@@ -10,3 +10,13 @@ test('unmanaged Cursor rule and symlinks rejected',t=>{const {project,home,run}=
 test('repeat agent selection and explicit project',t=>{const {project,run}=fixture(t);ok(run('install','--project',project,'-a','claude-code','-a','codex'));assert(exists(project,'CLAUDE.md'));assert(exists(project,'AGENTS.md'));assert(!exists(project,'.cursor'));assert.notEqual(run('install','-g','--local').status,0);});
 test('adopts every released untracked policy block',t=>{const dir=path.resolve(__dirname,'fixtures/released-policies');const names=fs.readdirSync(dir);assert(names.length>=3);for(const name of names){const {project,run}=fixture(t);const policy=fs.readFileSync(path.join(dir,name),'utf8').trimEnd();fs.writeFileSync(path.join(project,'AGENTS.md'),`User rule\n\n<!-- ADD:BEGIN -->\n${policy}\n<!-- ADD:END -->\n`);const r=run('install','-a','codex');assert.equal(r.status,0,`${name}: ${r.stderr}`);const out=fs.readFileSync(path.join(project,'AGENTS.md'),'utf8');assert.match(out,/Scale traceability by risk tier/,name);assert.match(out,/^User rule/,name);}});
 test('untracked modified policy block is refused without --force',t=>{const {project,run}=fixture(t);const policy=fs.readFileSync(path.resolve(__dirname,'fixtures/released-policies/b2bf4fe-v0.1.md'),'utf8').trimEnd();fs.writeFileSync(path.join(project,'AGENTS.md'),`<!-- ADD:BEGIN -->\n${policy}\nLocal edit\n<!-- ADD:END -->\n`);const r=run('install','-a','codex');assert.notEqual(r.status,0);assert.match(r.stderr,/Untracked modified policy/);ok(run('install','-a','codex','--force'));});
+test('every released policy, including the current one, has a fixture and a digest',()=>{
+ const crypto=require('node:crypto'), dir=path.resolve(__dirname,'fixtures/released-policies');
+ const blockOf=text=>`<!-- ADD:BEGIN -->\n${text.trimEnd()}\n<!-- ADD:END -->`, sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+ const fixtures=fs.readdirSync(dir).map(n=>[n,fs.readFileSync(path.join(dir,n),'utf8').trimEnd()]);
+ const digests=require('../core/released-policies.json').sha256;
+ const current=fs.readFileSync(path.resolve(__dirname,'../core/protocol.md'),'utf8').trimEnd();
+ assert(fixtures.some(([,t])=>t===current),'core/protocol.md changed: copy it to tests/fixtures/released-policies/<commit>-<topic>.md and add its block digest to core/released-policies.json');
+ for(const [n,t] of fixtures)assert(digests.includes(sha(blockOf(t))),`core/released-policies.json is missing the digest of ${n}: ${sha(blockOf(t))}`);
+ assert.equal(new Set(digests).size,fixtures.length,'core/released-policies.json and the fixtures must list the same policies');
+});

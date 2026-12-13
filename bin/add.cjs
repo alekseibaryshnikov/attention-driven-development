@@ -11,9 +11,7 @@ const START = '<!-- ADD:BEGIN -->', END = '<!-- ADD:END -->';
 const block = `${START}\n${policy}\n${END}`;
 const header = '---\ndescription: ADD attention and engineering policy\nalwaysApply: true\n---\n\n';
 const digest = data => crypto.createHash('sha256').update(data).digest('hex');
-// sha256 of policy blocks written by released versions (v0.1 b2bf4fe, v0.2 79f5ae2, e52e431).
-// When core/protocol.md changes, add the previous block's digest here and its text to tests/fixtures/released-policies/.
-const released = new Set(['fba37d482d87d9f89212daee75c4c02d51c4f4343fbbe74f583a52a4bb723819','77cd8ccf93e8639907b6b8772e7668644deb1c5e93156d2d71e05410c81e4781','cb99097d073dfb8244cb660472e9f3c8bb80fb414e708148018773d16e6d586c']);
+const released = new Set(require('../core/released-policies.json').sha256);
 const known = text => text === block || released.has(digest(text));
 const read = p => fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
 const help = `ADD — Attention-Driven Development\nUsage: add [install|update|remove|status|print-policy|trace] [options]\n  -g, --global       Install in user scope (default: project)\n  --local            Explicit project scope\n  -a, --agent NAME   claude, claude-code, codex, cursor, all (repeatable)\n  --project PATH     Project root (default: current directory)\n  --dry-run          Preview changes\n  --force            Replace conflicting managed ADD content (not unrelated rules)\n  trace              Check requirement → design → slice → test links (exit 1 on gaps)\n  --json             trace: machine-readable output\n  --update           trace: record re-verified baseline in .add/trace-lock.json\n  -h, --help         Show help\n  -v, --version      Show version`;
