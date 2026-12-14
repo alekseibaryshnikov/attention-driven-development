@@ -1,6 +1,6 @@
 ---
 name: add-architecture
-description: Use when designing a new service or system, or changing boundaries, APIs/contracts, data ownership, storage, security or deployment, such as "design the architecture", "new service", "add a queue/DB", "change the API", "write an ADR", "спроектируй архитектуру", "новый сервис", "меняем контракт". Produces minimum viable architecture, C4 views, decision briefs and lightweight ADRs.
+description: ADR, new service, API/contract, DB/queue/storage, data ownership, security or deployment change: design it before coding. Triggers: "design the architecture", "new service", "add a queue/DB", "change the API", "write an ADR", "спроектируй архитектуру", "новый сервис", "меняем контракт". Produces minimum viable architecture, C4 views, decision briefs and lightweight ADRs.
 ---
 # Architecture
 

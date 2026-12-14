@@ -1,6 +1,6 @@
 ---
 name: add-intent
-description: Use when capturing, clarifying or checking business requirements and acceptance criteria (BRD, user story, feature request, "what exactly should it do"), when work touches a high-risk tier (contracts, data ownership, money, security/privacy, irreversible data, external commitments), or when checking that a design, slice or test still traces to requirements, such as "write requirements", "acceptance criteria", "does this cover the BRD", "трассировка", "сформулируй требования", "критерии приёмки". Produces small, testable, ID'd requirements with source and status, not a PRD.
+description: Feature request, user story or BRD: requirements and acceptance criteria before building, and traceability for high-risk work (contracts, data ownership, money, security/privacy, irreversible data, external commitments). Triggers: "what exactly should it do", "write requirements", "acceptance criteria", "does this cover the BRD", "сформулируй требования", "критерии приёмки", "трассировка". Produces small, testable, ID'd requirements with source and status, not a PRD.
 ---
 # Intent
 

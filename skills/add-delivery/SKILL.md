@@ -1,6 +1,6 @@
 ---
 name: add-delivery
-description: Use when building a multi-step feature, the first end-to-end slice or walking skeleton of a service, or work spanning several components, such as "implement this feature", "build the MVP", "first working slice", "реализуй фичу", "сделай MVP". Delivers verifiable vertical slices with acceptance tests, architecture checks and meaningful change summaries.
+description: Multi-step feature, MVP, first end-to-end slice or work across several components: build it as verifiable vertical slices. Triggers: "implement this feature", "build the MVP", "first working slice", "реализуй фичу", "сделай MVP". Delivers slices with acceptance tests, architecture checks and meaningful change summaries.
 ---
 # Delivery
 

@@ -1,6 +1,6 @@
 ---
 name: add-qa
-description: Use when designing or checking tests against requirements, planning QA or regression scope for a feature, or reporting test evidence, such as "test plan", "test cases for this story", "what should QA check", "regression scope", "is this tested enough", "тест-план", "тест-кейсы", "что проверить QA", "регресс". Produces TEST-n test designs linked to requirements and slices, with evidence.
+description: Test plan, test cases, QA or regression scope and test evidence for a feature, checked against requirements. Triggers: "test plan", "test cases for this story", "what should QA check", "regression scope", "is this tested enough", "тест-план", "тест-кейсы", "что проверить QA", "регресс". Produces TEST-n test designs linked to requirements and slices, with evidence.
 ---
 # QA
 
