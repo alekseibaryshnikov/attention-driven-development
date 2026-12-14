@@ -1,6 +1,6 @@
 ---
 name: add-product
-description: Use when framing a product goal, outcome or success metric before requirements, or checking after release whether a change met its goal, such as "what problem are we solving", "define the success metric", "product brief", "did it work after release", "сформулируй цель", "метрика успеха", "продуктовая гипотеза", "сработало ли после релиза". Produces a small GOAL-n with problem, metric and non-goals, and records its Outcome after release.
+description: Product goal, problem or success metric before requirements, and checking after release whether it worked. Triggers: "what problem are we solving", "define the success metric", "product brief", "did it work after release", "сформулируй цель", "метрика успеха", "продуктовая гипотеза", "сработало ли после релиза". Produces a small GOAL-n with problem, metric and non-goals, and records its Outcome after release.
 ---
 # Product
 

@@ -1,6 +1,6 @@
 ---
 name: add-comprehension
-description: Use when explaining what changed or how a system works (PR or diff walkthrough, generated code, runtime flow, handover, onboarding), such as "explain the changes", "how does this work now", "walk me through", "объясни изменения", "как это работает", and after any change to boundaries, data flow or failure behavior. Keeps the human mental model with concise evidence-linked views.
+description: Explain a diff, PR, change or runtime flow: walkthrough, handover, onboarding, and after any change to boundaries, data flow or failure behavior. Triggers: "explain the changes", "how does this work now", "walk me through", "объясни изменения", "как это работает". Keeps the human mental model with concise evidence-linked views.
 ---
 # Comprehension
 

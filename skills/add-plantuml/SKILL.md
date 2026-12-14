@@ -1,6 +1,6 @@
 ---
 name: add-plantuml
-description: Use when the user asks for PlantUML, .puml or C4-PlantUML diagrams, the project already uses PlantUML, or a board or image must become diagrams-as-code, such as "draw a C4 diagram", "нарисуй C4", "диаграмма в PlantUML". Creates, ports or restyles context, container, component and code views.
+description: PlantUML, .puml or C4-PlantUML diagrams, including porting a board or image to diagrams-as-code or a project that already uses PlantUML. Triggers: "draw a C4 diagram", "нарисуй C4", "диаграмма в PlantUML". Creates, ports or restyles context, container, component and code views.
 ---
 # PlantUML diagrams
 

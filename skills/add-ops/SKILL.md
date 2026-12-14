@@ -1,6 +1,6 @@
 ---
 name: add-ops
-description: Use when planning a release, rollout, rollback, monitoring, alerts or a runbook for a change, or checking operational readiness, such as "release plan", "how do we roll this out", "rollback plan", "alerts for this feature", "runbook", "is it ready for prod", "план релиза", "откат", "мониторинг", "готовность к проду". Produces REL-n release artifacts linked to slices and test designs.
+description: Release, rollout, rollback, monitoring, alerts, runbook or production readiness for a change. Triggers: "release plan", "how do we roll this out", "rollback plan", "alerts for this feature", "runbook", "is it ready for prod", "план релиза", "откат", "мониторинг", "готовность к проду". Produces REL-n release artifacts linked to slices and test designs.
 ---
 # Ops
 
